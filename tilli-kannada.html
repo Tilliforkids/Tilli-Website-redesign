@@ -225,9 +225,16 @@
   /* Activities — titles and PDFs come from the "Tilli in English" / "Tilli in Kannada" lesson folders.
      Titles stay in English in both modes (as in the Kannada guidebooks); nameKn is the title on the
      Kannada PDF, which can differ (e.g. L2 Day 18). The eye button opens PDF+"kn/"+file or PDF+"en/"+file
-     to match the language toggle. number:"project" = the extra Community Project card (shown after Day 36).
+     to match the language toggle (see READY above). number:"project" = the extra Community Project card (shown after Day 36).
      An empty file shows a greyed-out button. */
   var PDF="/assets/kannada/";
+  /* Which PDF sets are uploaded, by language and level. Flip one to true once its PDFs are in
+     assets/kannada/<lang>/. In ಕ mode a level with no Kannada PDFs opens the English one;
+     with neither, the eye button is greyed out. */
+  var READY={
+    en:{1:true, 2:false, 3:false, 4:false, 5:false},
+    kn:{1:false, 2:false, 3:false, 4:false, 5:false}
+  };
   var ACT=[
     /* Level 1 */
     {level:1, number:1, nameEn:"Saan's Story", nameKn:"Saan's Story", file:"L1-01-saans-story.pdf"},
@@ -468,7 +475,8 @@
       var nm = kn()?(a.nameKn||a.nameEn):(a.nameEn||a.nameKn);
       var d=document.createElement('div'); d.className='day card';
       var lbl = esc(t(TXT.view));
-      var url = a.file ? PDF+(kn()?'kn/':'en/')+a.file : '';
+      var src = (kn() && READY.kn[a.level]) ? 'kn' : (READY.en[a.level] ? 'en' : '');
+      var url = (a.file && src) ? PDF+src+'/'+a.file : '';
       var pdf = url
         ? '<button class="pdf" type="button" data-pdf="'+esc(url)+'" data-nm="'+esc(nm)+'" aria-label="'+lbl+'" title="'+lbl+'">'+EYE+'</button>'
         : '<span class="pdf disabled" aria-label="'+lbl+'" title="'+lbl+'">'+EYE+'</span>';
