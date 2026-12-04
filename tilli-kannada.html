@@ -52,6 +52,10 @@
     --pv-pad:clamp(8px,3vw,40px);
     --pv-max-w:960px;
     --pv-backdrop:rgba(18,48,73,.72);
+    --pv-spin-size:44px;
+    --pv-spin-w:4px;
+    --pv-spin-color:var(--teal);
+    --pv-spin-track:var(--line);
   }
   .tk *{box-sizing:border-box;margin:0;padding:0}
   .tk{color:var(--ink);font-family:var(--font-en);-webkit-font-smoothing:antialiased;background:var(--sky);
@@ -119,7 +123,16 @@
     background:var(--yellow);color:var(--ink);font-weight:800;font-size:var(--fs-1);text-decoration:none;}
   .tk .pv-dl svg{width:18px;height:18px;}
   @media (max-width:520px){ .tk .pv-dl{width:40px;padding:0;justify-content:center;} .tk .pv-dl span{display:none;} }
+  .tk .pv-stage{position:relative;flex:1;display:flex;min-height:0;}
   .tk .pv-frame{flex:1;width:100%;border:0;background:var(--sky);}
+  /* loader sits over the iframe until it fires load; pointer-events:none so it can never block the PDF */
+  .tk .pv-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    background:var(--sky);color:var(--muted);font-weight:700;font-size:var(--fs-2);pointer-events:none;transition:opacity .25s;}
+  .tk .pv-load[hidden]{display:flex;opacity:0;}
+  .tk .pv-spin{width:var(--pv-spin-size);height:var(--pv-spin-size);border-radius:50%;
+    border:var(--pv-spin-w) solid var(--pv-spin-track);border-top-color:var(--pv-spin-color);animation:pvSpin .8s linear infinite;}
+  @keyframes pvSpin{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion:reduce){ .tk .pv-spin{animation-duration:2.4s;} }
   body.pv-open{overflow:hidden;}
 
   /* ---- ask tilli ---- */
@@ -197,7 +210,10 @@
         <a class="pv-dl" id="pvDl" href="#" download></a>
         <button class="pv-close" id="pvClose" type="button"></button>
       </div>
-      <iframe class="pv-frame" id="pvFrame" title=""></iframe>
+      <div class="pv-stage">
+        <iframe class="pv-frame" id="pvFrame" title=""></iframe>
+        <div class="pv-load" id="pvLoad" role="status" aria-live="polite"><span class="pv-spin"></span><span id="pvLoadTxt"></span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -443,6 +459,7 @@
     view:{kn:"ನೋಡಿ", en:"View"},
     download:{kn:"ಡೌನ್‌ಲೋಡ್", en:"Download"},
     close:{kn:"ಮುಚ್ಚಿ", en:"Close"},
+    loading:{kn:"ತೆರೆಯುತ್ತಿದೆ…", en:"Opening…"},
     waBtn:{kn:"ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಟಿಲ್ಲಿಯನ್ನು ಕೇಳಿ", en:"Ask Tilli on WhatsApp"}
   };
 
@@ -520,6 +537,10 @@
   /* ---------- PDF viewer pop-up ----------
      #toolbar=0 hides the built-in viewer's toolbar (incl. its download button) in Chrome/Edge. */
   var PV=document.getElementById('pv'), PVF=document.getElementById('pvFrame'), PVC=document.getElementById('pvClose'), lastBtn=null;
+  var PVL=document.getElementById('pvLoad'), pvLoading=false, pvTimer=0;
+  /* Hide the loader on the iframe's load event. Fallback after 30 s in case a browser never fires it. */
+  function pvDone(){ pvLoading=false; clearTimeout(pvTimer); PVL.hidden=true; }
+  PVF.addEventListener('load',function(){ if(pvLoading) pvDone(); });
   function openPdf(url, name, btn){
     lastBtn=btn||null;
     document.getElementById('pvTitle').textContent=name;
@@ -528,12 +549,14 @@
     PVD.innerHTML=DL+'<span>'+esc(t(TXT.download))+'</span>'; PVD.setAttribute('aria-label',t(TXT.download)); PVD.title=t(TXT.download);
     PVF.title=name;
     PVC.innerHTML=CLOSE; PVC.setAttribute('aria-label',t(TXT.close)); PVC.title=t(TXT.close);
+    document.getElementById('pvLoadTxt').textContent=t(TXT.loading);
+    PVL.hidden=false; pvLoading=true; clearTimeout(pvTimer); pvTimer=setTimeout(pvDone,30000);
     PVF.src=url+'#toolbar=0&navpanes=0&view=FitH';
     PV.hidden=false; document.body.classList.add('pv-open'); PVC.focus();
   }
   function closePdf(){
     if(PV.hidden) return;
-    PV.hidden=true; document.body.classList.remove('pv-open'); PVF.src='about:blank';
+    pvDone(); PV.hidden=true; document.body.classList.remove('pv-open'); PVF.src='about:blank';
     if(lastBtn) lastBtn.focus();
   }
   /* iPhone/iPad Safari only draws the first page of a PDF inside an iframe, so open it in a new tab there.
