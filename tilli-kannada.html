@@ -523,8 +523,12 @@
     PV.hidden=true; document.body.classList.remove('pv-open'); PVF.src='about:blank';
     if(lastBtn) lastBtn.focus();
   }
+  /* iPhone/iPad Safari only draws the first page of a PDF inside an iframe, so open it in a new tab there.
+     iPadOS reports itself as a Mac, so also match "MacIntel" with a touch screen. */
+  var IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
   document.getElementById('days').addEventListener('click',function(e){
     var b=e.target.closest('.pdf[data-pdf]'); if(!b) return;
+    if(IOS){ window.open(b.getAttribute('data-pdf'),'_blank','noopener'); return; }
     openPdf(b.getAttribute('data-pdf'), b.getAttribute('data-nm'), b);
   });
   PVC.addEventListener('click',closePdf);
