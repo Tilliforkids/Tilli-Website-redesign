@@ -207,8 +207,7 @@
 
   /* ====================================================================
      DATA — edit here to change content.
-     PLACEHOLDER CONTENT: activity names and PDFs are stand-ins.
-     Kannada copy needs a native review.
+     Kannada interface copy still needs a native review.
      ==================================================================== */
   var URLS={
     ask_tilli_url:"https://wa.me/16504601488"
@@ -223,19 +222,211 @@
     {n:5, kn:"ಹಂತ 5", en:"Level 5", subKn:"", subEn:""}
   ];
 
-  /* Activities. Replace the generated placeholders with literal rows, e.g.
-       {level:1, number:1, nameEn:"Saan's Story", nameKn:"…", pdfUrl:PDF+"L1-01-saans-story.pdf"},
-     PDFs open in an on-page viewer (no download link). An empty pdfUrl shows a greyed-out button. */
+  /* Activities — titles and PDFs come from the "Tilli in English" / "Tilli in Kannada" lesson folders.
+     Titles stay in English in both modes (as in the Kannada guidebooks); nameKn is the title on the
+     Kannada PDF, which can differ (e.g. L2 Day 18). The eye button opens PDF+"kn/"+file or PDF+"en/"+file
+     to match the language toggle. number:"project" = the extra Community Project card (shown after Day 36).
+     An empty file shows a greyed-out button. */
   var PDF="/assets/kannada/";
-  var ACT=[];
-  LEVELS.forEach(function(L){
-    for(var i=1;i<=36;i++) ACT.push({level:L.n, number:i, nameEn:"Activity "+i, nameKn:"ಚಟುವಟಿಕೆ "+i, pdfUrl:""});
-  });
+  var ACT=[
+    /* Level 1 */
+    {level:1, number:1, nameEn:"Saan's Story", nameKn:"Saan's Story", file:"L1-01-saans-story.pdf"},
+    {level:1, number:2, nameEn:"6 Feelings", nameKn:"6 Feelings", file:"L1-02-6-feelings.pdf"},
+    {level:1, number:3, nameEn:"Mood Tracker", nameKn:"Mood Tracker", file:"L1-03-mood-tracker.pdf"},
+    {level:1, number:4, nameEn:"Tilli Feels", nameKn:"Tilli Feels", file:"L1-04-tilli-feels.pdf"},
+    {level:1, number:5, nameEn:"Emotion Charades", nameKn:"Emotion Charades", file:"L1-05-emotion-charades.pdf"},
+    {level:1, number:6, nameEn:"Likes and Dislikes", nameKn:"Likes and Dislikes", file:"L1-06-likes-and-dislikes.pdf"},
+    {level:1, number:7, nameEn:"I am Proud", nameKn:"I am Proud", file:"L1-07-i-am-proud.pdf"},
+    {level:1, number:8, nameEn:"Counting Your Breath", nameKn:"Counting Your Breath", file:"L1-08-counting-your-breath.pdf"},
+    {level:1, number:9, nameEn:"Self Portrait", nameKn:"Self Portrait", file:"L1-09-self-portrait.pdf"},
+    {level:1, number:10, nameEn:"Simon Says", nameKn:"Simon Says", file:"L1-10-simon-says.pdf"},
+    {level:1, number:11, nameEn:"Mistakes are Ok & Sparkling Minute", nameKn:"Mistakes are Ok & Sparkling Minute", file:"L1-11-mistakes-are-ok-and-sparkling-minute.pdf"},
+    {level:1, number:12, nameEn:"Gratitude Cards", nameKn:"Gratitude Cards", file:"L1-12-gratitude-cards.pdf"},
+    {level:1, number:13, nameEn:"Class Norms", nameKn:"Class Norms", file:"L1-13-class-norms.pdf"},
+    {level:1, number:14, nameEn:"Theo's Mood", nameKn:"Theo's Mood", file:"L1-14-theos-mood.pdf"},
+    {level:1, number:15, nameEn:"Show and Tell", nameKn:"Show and Tell", file:"L1-15-show-and-tell.pdf"},
+    {level:1, number:16, nameEn:"Emotion Sculpture", nameKn:"Emotion Sculpture", file:"L1-16-emotion-sculpture.pdf"},
+    {level:1, number:17, nameEn:"Someone Else's Shoes", nameKn:"Someone Else's Shoes", file:"L1-17-someone-elses-shoes.pdf"},
+    {level:1, number:18, nameEn:"The Wind Blows", nameKn:"The Wind Blows", file:"L1-18-the-wind-blows.pdf"},
+    {level:1, number:19, nameEn:"Make The Statue Laugh", nameKn:"Make The Statue Laugh", file:"L1-19-make-the-statue-laugh.pdf"},
+    {level:1, number:20, nameEn:"Say Something Nice", nameKn:"Say Something Nice", file:"L1-20-say-something-nice.pdf"},
+    {level:1, number:21, nameEn:"Mind Picture", nameKn:"Mind Picture", file:"L1-21-mind-picture.pdf"},
+    {level:1, number:22, nameEn:"Draw What I Draw", nameKn:"Draw What I Draw", file:"L1-22-draw-what-i-draw.pdf"},
+    {level:1, number:23, nameEn:"Thumbs Up Or Down", nameKn:"Thumbs Up Or Down", file:"L1-23-thumbs-up-or-down.pdf"},
+    {level:1, number:24, nameEn:"Coin O'Mine", nameKn:"Coin O'Mine", file:"L1-24-coin-omine.pdf"},
+    {level:1, number:25, nameEn:"Mirror Me", nameKn:"Mirror Me", file:"L1-25-mirror-me.pdf"},
+    {level:1, number:26, nameEn:"Build a Friend", nameKn:"Build a Friend", file:"L1-26-build-a-friend.pdf"},
+    {level:1, number:27, nameEn:"Human Tic-Tac-Toe", nameKn:"Human Tic-Tac-Toe", file:"L1-27-human-tic-tac-toe.pdf"},
+    {level:1, number:28, nameEn:"Gratitude Cards", nameKn:"Gratitude Cards", file:"L1-28-gratitude-cards.pdf"},
+    {level:1, number:29, nameEn:"A Round of Whispers", nameKn:"A Round of Whispers", file:"L1-29-a-round-of-whispers.pdf"},
+    {level:1, number:30, nameEn:"Don't Wake The Dragon", nameKn:"Don't Wake The Dragon", file:"L1-30-dont-wake-the-dragon.pdf"},
+    {level:1, number:31, nameEn:"Draw a Puzzle", nameKn:"Draw a Puzzle", file:"L1-31-draw-a-puzzle.pdf"},
+    {level:1, number:32, nameEn:"Hug, Hello, High 5", nameKn:"Hug, Hello, High 5", file:"L1-32-hug-hello-high-5.pdf"},
+    {level:1, number:33, nameEn:"Duck, Duck, Goose", nameKn:"Duck, Duck, Goose", file:"L1-33-duck-duck-goose.pdf"},
+    {level:1, number:34, nameEn:"Saan's Story", nameKn:"Saan's Story", file:"L1-34-saans-story.pdf"},
+    {level:1, number:35, nameEn:"Party List", nameKn:"Party List", file:"L1-35-party-list.pdf"},
+    {level:1, number:36, nameEn:"Class Party", nameKn:"Class Party", file:"L1-36-class-party.pdf"},
+
+    /* Level 2 */
+    {level:2, number:1, nameEn:"Saan's Story", nameKn:"Saan's Story", file:"L2-01-saans-story.pdf"},
+    {level:2, number:2, nameEn:"8 Feelings", nameKn:"8 Feelings", file:"L2-02-8-feelings.pdf"},
+    {level:2, number:3, nameEn:"Mood Meter", nameKn:"Mood Meter", file:"L2-03-mood-meter.pdf"},
+    {level:2, number:4, nameEn:"Story Time", nameKn:"Story Time", file:"L2-04-story-time.pdf"},
+    {level:2, number:5, nameEn:"Class Norms", nameKn:"Class Norms", file:"L2-05-class-norms.pdf"},
+    {level:2, number:6, nameEn:"My Likes and Dislikes", nameKn:"My Likes and Dislikes", file:"L2-06-my-likes-and-dislikes.pdf"},
+    {level:2, number:7, nameEn:"Line Up", nameKn:"Line Up", file:"L2-07-line-up.pdf"},
+    {level:2, number:8, nameEn:"Sunny's Maze to Melon", nameKn:"Sunny's Maze to Melon", file:"L2-08-sunnys-maze-to-melon.pdf"},
+    {level:2, number:9, nameEn:"A Proud Helper", nameKn:"A Proud Helper", file:"L2-09-a-proud-helper.pdf"},
+    {level:2, number:10, nameEn:"Simon Says", nameKn:"Simon Says", file:"L2-10-simon-says.pdf"},
+    {level:2, number:11, nameEn:"Milo's Fan", nameKn:"Milo's Fan", file:"L2-11-milos-fan.pdf"},
+    {level:2, number:12, nameEn:"A Tall Tall Tower", nameKn:"A Tall-Tall Tower", file:"L2-12-a-tall-tall-tower.pdf"},
+    {level:2, number:13, nameEn:"Find Your Flower", nameKn:"Find Your Flower", file:"L2-13-find-your-flower.pdf"},
+    {level:2, number:14, nameEn:"Never Made a Mistake", nameKn:"Never made a mistake", file:"L2-14-never-made-a-mistake.pdf"},
+    {level:2, number:15, nameEn:"Animal Breathing", nameKn:"Animal Breathing", file:"L2-15-animal-breathing.pdf"},
+    {level:2, number:16, nameEn:"Clap Pattern", nameKn:"Clap Pattern", file:"L2-16-clap-pattern.pdf"},
+    {level:2, number:17, nameEn:"I Spy with My Little Eye", nameKn:"I spy with my little eye", file:"L2-17-i-spy-with-my-little-eye.pdf"},
+    {level:2, number:18, nameEn:"Up, Down, Turn Around", nameKn:"Teammate Hunt", file:"L2-18-up-down-turn-around.pdf"},
+    {level:2, number:19, nameEn:"Make The Statue Laugh", nameKn:"Make the statue laugh", file:"L2-19-make-the-statue-laugh.pdf"},
+    {level:2, number:20, nameEn:"Design Your Superhero", nameKn:"Design your superhero", file:"L2-20-design-your-superhero.pdf"},
+    {level:2, number:21, nameEn:"Mind Picture", nameKn:"Mind Picture", file:"L2-21-mind-picture.pdf"},
+    {level:2, number:22, nameEn:"Making Boxes", nameKn:"Making Boxes", file:"L2-22-making-boxes.pdf"},
+    {level:2, number:23, nameEn:"Personal Timeline", nameKn:"Personal Timeline", file:"L2-23-personal-timeline.pdf"},
+    {level:2, number:24, nameEn:"Class Puzzle", nameKn:"Class Puzzle", file:"L2-24-class-puzzle.pdf"},
+    {level:2, number:25, nameEn:"My Safety Squad", nameKn:"My safety Squad", file:"L2-25-my-safety-squad.pdf"},
+    {level:2, number:26, nameEn:"Friendly Crossing", nameKn:"Friendly Crossing", file:"L2-26-friendly-crossing.pdf"},
+    {level:2, number:27, nameEn:"Healthy Habits", nameKn:"Healthy Habits", file:"L2-27-healthy-habits.pdf"},
+    {level:2, number:28, nameEn:"Secret Handshake", nameKn:"Secret Handshake", file:"L2-28-secret-handshake.pdf"},
+    {level:2, number:29, nameEn:"Would You Rather", nameKn:"Would you rather", file:"L2-29-would-you-rather.pdf"},
+    {level:2, number:30, nameEn:"Acts of Kindness", nameKn:"Acts of Kindness", file:"L2-30-acts-of-kindness.pdf"},
+    {level:2, number:31, nameEn:"Contagious", nameKn:"Contagious", file:"L2-31-contagious.pdf"},
+    {level:2, number:32, nameEn:"When I am... I see...", nameKn:"When I am... I See...", file:"L2-32-when-i-am-i-see.pdf"},
+    {level:2, number:33, nameEn:"Reflection on Kindness", nameKn:"Reflection on kindness", file:"L2-33-reflection-on-kindness.pdf"},
+    {level:2, number:34, nameEn:"Saan's Story", nameKn:"Saan's Story", file:"L2-34-saans-story.pdf"},
+    {level:2, number:35, nameEn:"Party List", nameKn:"Party list", file:"L2-35-party-list.pdf"},
+    {level:2, number:36, nameEn:"Party Invite", nameKn:"Party Invite", file:"L2-36-party-invite.pdf"},
+
+    /* Level 3 */
+    {level:3, number:1, nameEn:"Our First Masterpiece", nameKn:"Our First Masterpiece", file:"L3-01-our-first-masterpiece.pdf"},
+    {level:3, number:2, nameEn:"Saan's Story", nameKn:"Saan's Story", file:"L3-02-saans-story.pdf"},
+    {level:3, number:3, nameEn:"Mood Meter", nameKn:"Mood Meter", file:"L3-03-mood-meter.pdf"},
+    {level:3, number:4, nameEn:"Emotion Hunt", nameKn:"Emotion Hunt", file:"L3-04-emotion-hunt.pdf"},
+    {level:3, number:5, nameEn:"Worry Doll", nameKn:"Worry Doll", file:"L3-05-worry-doll.pdf"},
+    {level:3, number:6, nameEn:"My Perfect Day", nameKn:"My Perfect Day", file:"L3-06-my-perfect-day.pdf"},
+    {level:3, number:7, nameEn:"Emotion-Action Match", nameKn:"Emotion-Action Match", file:"L3-07-emotion-action-match.pdf"},
+    {level:3, number:8, nameEn:"My Emotion Map Happy", nameKn:"My Emotion Map Happy", file:"L3-08-my-emotion-map-happy.pdf"},
+    {level:3, number:9, nameEn:"Same But Different", nameKn:"Same But Different", file:"L3-09-same-but-different.pdf"},
+    {level:3, number:10, nameEn:"Dear Future Me", nameKn:"Dear Future Me", file:"L3-10-dear-future-me.pdf"},
+    {level:3, number:11, nameEn:"Talky Talky Time", nameKn:"Talky Talky Time", file:"L3-11-talky-talky-time.pdf"},
+    {level:3, number:12, nameEn:"I Trust Myself", nameKn:"I Trust Myself", file:"L3-12-i-trust-myself.pdf"},
+    {level:3, number:13, nameEn:"Unfair Classroom", nameKn:"Unfair Classroom", file:"L3-13-unfair-classroom.pdf"},
+    {level:3, number:14, nameEn:"Fair Classroom", nameKn:"Fair Classroom", file:"L3-14-fair-classroom.pdf"},
+    {level:3, number:15, nameEn:"It's Fun Being Me", nameKn:"It's Fun Being Me", file:"L3-15-its-fun-being-me.pdf"},
+    {level:3, number:16, nameEn:"My Pumpkin Face", nameKn:"My Pumpkin Face", file:"L3-16-my-pumpkin-face.pdf"},
+    {level:3, number:17, nameEn:"Play Station", nameKn:"Play Station", file:"L3-17-play-station.pdf"},
+    {level:3, number:18, nameEn:"My Camouflage", nameKn:"My Camouflage", file:"L3-18-my-camouflage.pdf"},
+    {level:3, number:19, nameEn:"Help Tilli Feel Better", nameKn:"Help Tilli Feel Better", file:"L3-19-help-tilli-feel-better.pdf"},
+    {level:3, number:20, nameEn:"Making Mistake Together", nameKn:"Making Mistake Together", file:"L3-20-making-mistake-together.pdf"},
+    {level:3, number:21, nameEn:"My Comfort Blanket", nameKn:"My Comfort Blanket", file:"L3-21-my-comfort-blanket.pdf"},
+    {level:3, number:22, nameEn:"Grow And Learn", nameKn:"Grow And Learn", file:"L3-22-grow-and-learn.pdf"},
+    {level:3, number:23, nameEn:"Glass Half Full", nameKn:"Glass Half Full", file:"L3-23-glass-half-full.pdf"},
+    {level:3, number:24, nameEn:"My Emotion Map Proud", nameKn:"My Emotion Map Proud", file:"L3-24-my-emotion-map-proud.pdf"},
+    {level:3, number:25, nameEn:"Patch Works", nameKn:"Patch Works", file:"L3-25-patch-works.pdf"},
+    {level:3, number:26, nameEn:"My Inner World", nameKn:"My Inner World", file:"L3-26-my-inner-world.pdf"},
+    {level:3, number:27, nameEn:"World Around Me", nameKn:"World Around Me", file:"L3-27-world-around-me.pdf"},
+    {level:3, number:28, nameEn:"Why Why World", nameKn:"Why Why World", file:"L3-28-why-why-world.pdf"},
+    {level:3, number:29, nameEn:"My Emotion Map Anger", nameKn:"My Emotion Map Anger", file:"L3-29-my-emotion-map-anger.pdf"},
+    {level:3, number:30, nameEn:"Press Pause", nameKn:"Press Pause", file:"L3-30-press-pause.pdf"},
+    {level:3, number:31, nameEn:"Circle of Control", nameKn:"Circle of Control", file:"L3-31-circle-of-control.pdf"},
+    {level:3, number:32, nameEn:"When Someone Hurts you", nameKn:"When Someone Hurts You", file:"L3-32-when-someone-hurts-you.pdf"},
+    {level:3, number:33, nameEn:"Saying Sorry", nameKn:"Saying Sorry", file:"L3-33-saying-sorry.pdf"},
+    {level:3, number:34, nameEn:"Goal Ladder", nameKn:"Goal Ladder", file:"L3-34-goal-ladder.pdf"},
+    {level:3, number:35, nameEn:"Our Last Masterpiece", nameKn:"Our Last Masterpiece", file:"L3-35-our-last-masterpiece.pdf"},
+    {level:3, number:36, nameEn:"Saan's Story", nameKn:"Saan's Story", file:"L3-36-saans-story.pdf"},
+
+    /* Level 4 */
+    {level:4, number:1, nameEn:"Emotion Champions", nameKn:"Emotion Champions", file:"L4-01-emotion-champions.pdf"},
+    {level:4, number:2, nameEn:"Tilli Feels A Lot", nameKn:"Tilli Feels A Lot", file:"L4-02-tilli-feels-a-lot.pdf"},
+    {level:4, number:3, nameEn:"Milo Feels A Lot Too", nameKn:"Milo Feels A Lot Too", file:"L4-03-milo-feels-a-lot-too.pdf"},
+    {level:4, number:4, nameEn:"This Is Me", nameKn:"This Is Me", file:"L4-04-this-is-me.pdf"},
+    {level:4, number:5, nameEn:"Dear Mr. Wise Tree", nameKn:"Dear Mr. Wise Tree", file:"L4-05-dear-mr-wise-tree.pdf"},
+    {level:4, number:6, nameEn:"Am I Growing", nameKn:"Am I Growing", file:"L4-06-am-i-growing.pdf"},
+    {level:4, number:7, nameEn:"Helping Them Grow", nameKn:"Helping Them Grow", file:"L4-07-helping-them-grow.pdf"},
+    {level:4, number:8, nameEn:"Things I will Say", nameKn:"Things I will Say", file:"L4-08-things-i-will-say.pdf"},
+    {level:4, number:9, nameEn:"Does Tilli Have Time", nameKn:"Does Tilli Have Time", file:"L4-09-does-tilli-have-time.pdf"},
+    {level:4, number:10, nameEn:"Do I Have Time", nameKn:"Do I Have Time", file:"L4-10-do-i-have-time.pdf"},
+    {level:4, number:11, nameEn:"This Used To Be...", nameKn:"This Used To Be...", file:"L4-11-this-used-to-be.pdf"},
+    {level:4, number:12, nameEn:"Hot Chocolate", nameKn:"Hot Chocolate", file:"L4-12-hot-chocolate.pdf"},
+    {level:4, number:13, nameEn:"My Surrounding", nameKn:"My Surrounding", file:"L4-13-my-surrounding.pdf"},
+    {level:4, number:14, nameEn:"My School", nameKn:"My School", file:"L4-14-my-school.pdf"},
+    {level:4, number:15, nameEn:"My School Model", nameKn:"My School Model", file:"L4-15-my-school-model.pdf"},
+    {level:4, number:16, nameEn:"Our School Model", nameKn:"Our School Model", file:"L4-16-our-school-model.pdf"},
+    {level:4, number:17, nameEn:"My School Community", nameKn:"My School Community", file:"L4-17-my-school-community.pdf"},
+    {level:4, number:18, nameEn:"This Is My School", nameKn:"This Is My School", file:"L4-18-this-is-my-school.pdf"},
+    {level:4, number:19, nameEn:"What Can I Help With", nameKn:"What Can I Help With", file:"L4-19-what-can-i-help-with.pdf"},
+    {level:4, number:20, nameEn:"Help Me, Help Them", nameKn:"Help Me, Help Them", file:"L4-20-help-me-help-them.pdf"},
+    {level:4, number:21, nameEn:"I Need To Know", nameKn:"I Need To Know", file:"L4-21-i-need-to-know.pdf"},
+    {level:4, number:22, nameEn:"I Need To Know You", nameKn:"I Need To Know You", file:"L4-22-i-need-to-know-you.pdf"},
+    {level:4, number:23, nameEn:"I Got To Know", nameKn:"I Got To Know", file:"L4-23-i-got-to-know.pdf"},
+    {level:4, number:24, nameEn:"I Need To Know You Too", nameKn:"I Need To Know You Too", file:"L4-24-i-need-to-know-you-too.pdf"},
+    {level:4, number:25, nameEn:"I Got To Know", nameKn:"I Got To Know", file:"L4-25-i-got-to-know.pdf"},
+    {level:4, number:26, nameEn:"I Can Help", nameKn:"I Can Help", file:"L4-26-i-can-help.pdf"},
+    {level:4, number:27, nameEn:"Is This One Better", nameKn:"Is This One Better", file:"L4-27-is-this-one-better.pdf"},
+    {level:4, number:28, nameEn:"Which One Should We Do", nameKn:"Which One Should We Do", file:"L4-28-which-one-should-we-do.pdf"},
+    {level:4, number:29, nameEn:"This Is My School", nameKn:"This Is My School", file:"L4-29-this-is-my-school.pdf"},
+    {level:4, number:30, nameEn:"Prepping For Failing", nameKn:"Prepping For Failing", file:"L4-30-prepping-for-failing.pdf"},
+    {level:4, number:31, nameEn:"My Project Reflection", nameKn:"My Project Reflection", file:"L4-31-my-project-reflection.pdf"},
+    {level:4, number:32, nameEn:"Playing The Judge", nameKn:"Playing The Judge", file:"L4-32-playing-the-judge.pdf"},
+    {level:4, number:33, nameEn:"The Elephant Game", nameKn:"The Elephant Game", file:"L4-33-the-elephant-game.pdf"},
+    {level:4, number:34, nameEn:"What I Learned", nameKn:"What I Learned", file:"L4-34-what-i-learned.pdf"},
+    {level:4, number:35, nameEn:"Emotion Champions", nameKn:"Emotion Champions", file:"L4-35-emotion-champions.pdf"},
+    {level:4, number:36, nameEn:"Bye-Bye Words", nameKn:"Bye-Bye Words", file:"L4-36-bye-bye-words.pdf"},
+    {level:4, number:"project", nameEn:"Community Project", nameKn:"Community Project", file:"L4-cp-community-project.pdf"},
+
+    /* Level 5 */
+    {level:5, number:1, nameEn:"This is Me Day 1", nameKn:"This is Me Day 1", file:"L5-01-this-is-me-day-1.pdf"},
+    {level:5, number:2, nameEn:"This is Me Day 2", nameKn:"This is Me Day 2", file:"L5-02-this-is-me-day-2.pdf"},
+    {level:5, number:3, nameEn:"Colourful Strengths", nameKn:"Colourful Strengths", file:"L5-03-colourful-strengths.pdf"},
+    {level:5, number:4, nameEn:"Glitter Mind Jar", nameKn:"Glitter Mind Jar", file:"L5-04-glitter-mind-jar.pdf"},
+    {level:5, number:5, nameEn:"Palm of Calm", nameKn:"Palm of Calm", file:"L5-05-palm-of-calm.pdf"},
+    {level:5, number:6, nameEn:"The Storm of YET", nameKn:"The Storm of YET", file:"L5-06-the-storm-of-yet.pdf"},
+    {level:5, number:7, nameEn:"Petals of Progress", nameKn:"Petals of Progress", file:"L5-07-petals-of-progress.pdf"},
+    {level:5, number:8, nameEn:"Powerful You", nameKn:"Powerful You", file:"L5-08-powerful-you.pdf"},
+    {level:5, number:9, nameEn:"Storming Through", nameKn:"Storming Through", file:"L5-09-storming-through.pdf"},
+    {level:5, number:10, nameEn:"Gratitude Glasses", nameKn:"Gratitude Glasses", file:"L5-10-gratitude-glasses.pdf"},
+    {level:5, number:11, nameEn:"Filling Up Our Cups", nameKn:"Filling Up Our Cups", file:"L5-11-filling-up-our-cups.pdf"},
+    {level:5, number:12, nameEn:"Monsoon Moments", nameKn:"Monsoon Moments", file:"L5-12-monsoon-moments.pdf"},
+    {level:5, number:13, nameEn:"Strengths Detective", nameKn:"Strengths Detective", file:"L5-13-strengths-detective.pdf"},
+    {level:5, number:14, nameEn:"The H.A.T. Approach", nameKn:"The H.A.T. Approach", file:"L5-14-the-hat-approach.pdf"},
+    {level:5, number:15, nameEn:"The Compromising H.A.T", nameKn:"The Compromising H.A.T", file:"L5-15-the-compromising-hat.pdf"},
+    {level:5, number:16, nameEn:"Monsoon Essentials", nameKn:"Monsoon Essentials", file:"L5-16-monsoon-essentials.pdf"},
+    {level:5, number:17, nameEn:"Community Essentials", nameKn:"Community Essentials", file:"L5-17-community-essentials.pdf"},
+    {level:5, number:18, nameEn:"Community Walk Checklist", nameKn:"Community Walk Checklist", file:"L5-18-community-walk-checklist.pdf"},
+    {level:5, number:19, nameEn:"Monsoon Talk", nameKn:"Monsoon Talk", file:"L5-19-monsoon-talk.pdf"},
+    {level:5, number:20, nameEn:"Rainstorm Brainstorm", nameKn:"Rainstorm Brainstorm", file:"L5-20-rainstorm-brainstorm.pdf"},
+    {level:5, number:21, nameEn:"Drizzle to Action Plan", nameKn:"Drizzle to Action Plan", file:"L5-21-drizzle-to-action-plan.pdf"},
+    {level:5, number:22, nameEn:"Monsoon Master Plan", nameKn:"Monsoon Master Plan", file:"L5-22-monsoon-master-plan.pdf"},
+    {level:5, number:23, nameEn:"Monsoon Mission", nameKn:"Monsoon Mission", file:"L5-23-monsoon-mission.pdf"},
+    {level:5, number:24, nameEn:"Rainbow Reflections", nameKn:"Rainbow Reflections", file:"L5-24-rainbow-reflections.pdf"},
+    {level:5, number:25, nameEn:"Navigating the Storm", nameKn:"Navigating the Storm", file:"L5-25-navigating-the-storm.pdf"},
+    {level:5, number:26, nameEn:"The Path You Pick", nameKn:"The Path You Pick", file:"L5-26-the-path-you-pick.pdf"},
+    {level:5, number:27, nameEn:"My Choice Flow Chart", nameKn:"My Choice Flow Chart", file:"L5-27-my-choice-flow-chart.pdf"},
+    {level:5, number:28, nameEn:"My Core Values", nameKn:"My Core Values", file:"L5-28-my-core-values.pdf"},
+    {level:5, number:29, nameEn:"Tilli's Monsoon Choice", nameKn:"Tilli's Monsoon Choice", file:"L5-29-tillis-monsoon-choice.pdf"},
+    {level:5, number:30, nameEn:"Seed of Choice", nameKn:"Seed of Choice", file:"L5-30-seed-of-choice.pdf"},
+    {level:5, number:31, nameEn:"Problem-Solving Magic", nameKn:"Problem-Solving Magic", file:"L5-31-problem-solving-magic.pdf"},
+    {level:5, number:32, nameEn:"Magical Mushroom Wand", nameKn:"Magical Mushroom Wand", file:"L5-32-magical-mushroom-wand.pdf"},
+    {level:5, number:33, nameEn:"Reflection Tree Trunk", nameKn:"Reflection Tree Trunk", file:"L5-33-reflection-tree-trunk.pdf"},
+    {level:5, number:34, nameEn:"Reflection Tree Leaf", nameKn:"Reflection Tree Leaf", file:"L5-34-reflection-tree-leaf.pdf"},
+    {level:5, number:35, nameEn:"This is me. Part 7 and 8", nameKn:"This is me. Part 7 and 8", file:"L5-35-this-is-me-part-7-and-8.pdf"},
+    {level:5, number:36, nameEn:"This is me. Part 9 to 12", nameKn:"This is me. Part 9 to 12", file:"L5-36-this-is-me-part-9-to-12.pdf"},
+    {level:5, number:"project", nameEn:"Community Project", nameKn:"Community Project", file:"L5-cp-community-project.pdf"}
+  ];
 
   var TXT={
-    lvlSub:{kn:"ನಿಮ್ಮ ತರಗತಿಯ <b>ಹಂತವನ್ನು</b> ಆಯ್ಕೆಮಾಡಿ, ಅದರ ಚಟುವಟಿಕೆಗಳನ್ನು ನೋಡಿ ಮತ್ತು ಪ್ರತಿಯೊಂದನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.", en:"Choose your class <b>level</b> to see its activities and download each one."},
+    lvlSub:{kn:"ನಿಮ್ಮ ತರಗತಿಯ <b>ಹಂತವನ್ನು</b> ಆಯ್ಕೆಮಾಡಿ, ಅದರ ಚಟುವಟಿಕೆಗಳನ್ನು ನೋಡಿ ಮತ್ತು ಪ್ರತಿಯೊಂದನ್ನು ತೆರೆಯಿರಿ.", en:"Choose your class <b>level</b> to see its activities and open each one."},
     count:{kn:" ಚಟುವಟಿಕೆಗಳು", en:" activities"},
     day:{kn:"ದಿನ", en:"Day"},
+    project:{kn:"ಯೋಜನೆ", en:"Project"},
     view:{kn:"ನೋಡಿ", en:"View"},
     close:{kn:"ಮುಚ್ಚಿ", en:"Close"},
     waBtn:{kn:"ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಟಿಲ್ಲಿಯನ್ನು ಕೇಳಿ", en:"Ask Tilli on WhatsApp"}
@@ -258,6 +449,7 @@
     var waMid=document.getElementById('waMid'); if(waMid) waMid.href=URLS.ask_tilli_url;
   }
 
+  function ord(a){ return a.number==="project" ? 999 : (Number(a.number)||0); }
   function renderLevels(){
     var b=document.getElementById('lvlBtns'); b.innerHTML='';
     LEVELS.forEach(function(L){
@@ -269,17 +461,19 @@
       b.appendChild(el);
     });
     var rows = ACT.filter(function(a){ return Number(a.level)===level; })
-                  .sort(function(x,y){ return (x.number||0)-(y.number||0); });
+                  .sort(function(x,y){ return ord(x)-ord(y); });
     document.getElementById('lvlCount').textContent = rows.length + t(TXT.count);
     var box=document.getElementById('days'); box.innerHTML='';
     rows.forEach(function(a){
       var nm = kn()?(a.nameKn||a.nameEn):(a.nameEn||a.nameKn);
       var d=document.createElement('div'); d.className='day card';
       var lbl = esc(t(TXT.view));
-      var pdf = a.pdfUrl
-        ? '<button class="pdf" type="button" data-pdf="'+esc(a.pdfUrl)+'" data-nm="'+esc(nm)+'" aria-label="'+lbl+'" title="'+lbl+'">'+EYE+'</button>'
+      var url = a.file ? PDF+(kn()?'kn/':'en/')+a.file : '';
+      var pdf = url
+        ? '<button class="pdf" type="button" data-pdf="'+esc(url)+'" data-nm="'+esc(nm)+'" aria-label="'+lbl+'" title="'+lbl+'">'+EYE+'</button>'
         : '<span class="pdf disabled" aria-label="'+lbl+'" title="'+lbl+'">'+EYE+'</span>';
-      d.innerHTML='<div class="badge"><div class="d">'+esc(t(TXT.day))+'</div><div class="n">'+a.number+'</div></div>'+
+      var isProj = a.number==="project";
+      d.innerHTML='<div class="badge"><div class="d">'+esc(t(isProj?TXT.project:TXT.day))+'</div><div class="n">'+(isProj?'★':esc(a.number))+'</div></div>'+
                   '<div class="nm">'+esc(nm)+'</div>'+pdf;
       box.appendChild(d);
     });
